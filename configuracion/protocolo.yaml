@@ -1,0 +1,222 @@
+# Protocolo vigente del estudio, legible por máquina.
+#
+# Fuente: prerregistro/PRERREGISTRO-v1.md (citado como «prerreg. §n») y prerregistro/ENMIENDA-01.md
+# (citada como «enm. §n»). Donde un valor no figura en ellos se cita el capítulo de la tesis que lo fija
+# («tesis §n»). Si este archivo y el prerregistro difieren, manda el prerregistro con su enmienda.
+# Los decimales se escriben con punto por ser YAML; en los documentos van con coma.
+
+estudio:
+  titulo: "Auditoría de atajos y transferencia en la detección multimodal de phishing web y en la identificación de la marca suplantada"
+  autor: "Arnold Jonatan Alvarado Giron"
+  prerregistro: "v1, registrado el 06/11/2026"        # prerreg., cabecera
+  enmienda: "01, del 11/12/2026"                       # enm., cabecera
+  unidad_de_analisis: "sitio web (URL, HTML y captura); en X2, la imagen"   # prerreg. §2
+
+# ----------------------------------------------------------------------------- semillas y repeticiones
+semillas:
+  base: 20261106              # prerreg. §3.3: S = 20261106; cada corrida usa S + r
+  corridas: 29                # prerreg. §3.3 y §7.4: r = 0…28; k = 29 (Bouthillier et al., 2021, ap. C.3)
+  bootstrap_B: 2000           # prerreg. §6, «Incertidumbre»
+
+# ----------------------------------------------------------------------------- datos
+datos:
+  putra:
+    doi: "10.5281/zenodo.8041387"      # prerreg. §2
+    version: "1"                       # prerreg. §2
+    licencia: "CC BY 4.0"              # prerreg. §2
+    filas_phishing: 5151               # prerreg. §2 (30 columnas)
+    filas_legitimos: 5244              # prerreg. §2 (29 columnas)
+    captura: "shot_js_off.jpg"         # prerreg. §2 y §4 (1920 × 995)
+    html: "index.html.txt"             # prerreg. §2; solo se lee como texto (§4)
+  x1_phreshphish:
+    origen: "Hugging Face phreshphish/phreshphish"   # prerreg. §2
+    revision: "eca603e0"               # prerreg. §2
+    licencia: "CC BY 4.0, solo para investigación antiphishing"   # prerreg. §2
+    columnas: [url, html, label, target, date]       # prerreg. §2
+    parquet_por_particion: 3           # prerreg. §2: los 3 de menor SHA-256(«ph01:» + nombre de archivo)
+    n_x1_test: 10000                   # prerreg. §2: estratificado por mes × clase, semilla 20261106
+  x2_phish_iris:
+    doi: "10.17632/tk4fkswtj5.1"       # prerreg. §2 (Mendeley, 2018, solo capturas)
+    licencia: "CC BY 4.0"              # prerreg. §2
+    marcas_comunes: [adobe, amazon, apple, bankofamerica, chase, dhl, facebook, linkedin, microsoft, paypal, wellsfargo, yahoo]   # prerreg. §2 (boa → bankofamerica)
+    excluida: dropbox                  # prerreg. §2
+    other: "solo en el AUROC de conjunto abierto, descriptivo"   # prerreg. §2
+
+# ----------------------------------------------------------------------------- control de la fuga
+grupos_de_kit:                         # prerreg. §3.1
+  texto: "features.text con NFKC, minúsculas, correos → <EMAIL> y espacios colapsados"
+  unidad_base: "eTLD+1 según la PSL con sección privada; las IP, literales"
+  aristas:
+    - "mismo eTLD+1"
+    - "coseno TF-IDF ≥ 0.95 (palabras, sublinear_tf=True, min_df=1)"
+    - "hash exacto del texto normalizado"
+  coseno_min: 0.95
+  longitud_min_para_coseno: 20         # los textos de menos de 20 caracteres solo se enlazan por hash exacto
+  grupos: "componentes conexos"
+  ruptura:
+    tamano_max_componente: 520         # 5 % del corpus
+    metodo: "enlace completo sobre los eTLD+1 del componente"
+    corte_distancia: 0.05
+purga:                                 # prerreg. §3.2
+  regla: "sale del test todo sitio con un vecino de coseno ≥ 0.95 en el train de esa partición"
+  coseno_min: 0.95
+  fraccion_max_purgada: 0.10           # si se supera en r = 0 se aplica el respaldo del §3.2
+
+# ----------------------------------------------------------------------------- particiones
+particiones:
+  P0:                                  # prerreg. §3.3
+    regla: "StratifiedShuffleSplit(test_size=0.3, random_state=S+r)"
+    corridas: "r = 0…28"
+    uso: "HG (referencia de la partición aleatoria)"            # enm. §2
+  P1:                                  # prerreg. §3.3
+    regla: "StratifiedGroupKFold(n_splits=10, shuffle=True, random_state=S+r) sobre los grupos de kit; test = pliegues {0, 1, 2}; purga"
+    corridas: "r = 0…28; r = 0 congelada"
+    uso: "H1a (train de la sonda), H1b (marcas vistas) y prueba interna de la cascada (PP1)"   # enm. §1
+  P2_prima:                            # prerreg. §3.3 (P2′)
+    regla: "temporal por clase: train = sitios con scan_date ≤ p70 de su clase; purga de kit"
+    corridas: "test fijo; 29 bootstrap del train (semilla S+r)"
+    uso: "prueba interna de la cascada (PP1)"                    # enm. §1, «Se mantienen»
+  P5:                                  # prerreg. §3.3
+    regla: "las 57 marcas con 20 sitios o más de una sola marca, en 5 pliegues por orden de SHA-256(«ph01-marca:» + id); test = phishing de las marcas retenidas más los legítimos de test de P1 r = 0; purga del train por grupo de kit"
+    corridas: "5 pliegues"
+    uso: "H1b (marcas retenidas), exploratoria"                  # enm. §1
+  X1:                                  # prerreg. §3.4
+    regla: "el modelo de P0 r se evalúa en X1-test, purgado con coseno ≥ 0.95 contra el train de Putra correspondiente, sin reentrenar"
+    corridas: "r = 0…28"
+    uso: "HG"
+  X2:                                  # prerreg. §2
+    regla: "imágenes de las 12 marcas comunes; test fijo"
+    uso: "H1a"
+  reloj: "scan_date ordena las particiones temporales; nunca es un predictor"   # prerreg. §3.3
+  validacion_interna: "StratifiedGroupKFold(5) por grupo de kit dentro de cada train; en P2′, el último 15 % del train por scan_date"   # prerreg. §3.3
+
+# ----------------------------------------------------------------------------- rasgos
+rasgos:                                # prerreg. §5
+  primario: ["texto visible del extractor propio", "URL sin query ni fragmento", "etiquetas HTML"]
+  infra: "whois (fechas y edad), TLS, IP, ASN, ISP, país, protocol, assets_downloaded, language, indicadores de huecos; solo ablación"
+  prohibido: ["_id y su instante", "folder_path", "scan_date como rasgo", "brands", "orden y número de ZIP", "nombre de archivo"]
+  extraccion:                          # prerreg. §4
+    lectura: "HTML como bytes y texto, sin red y sin JavaScript"
+    truncado_texto: 20000
+    truncado_etiquetas: 5000
+    enmascarado: {correo: "<EMAIL>", url: "<URL>", base64_con_correo: "<EMAIL_B64>"}
+
+# ----------------------------------------------------------------------------- modelos
+modelos:
+  texto_primario:                      # prerreg. §6
+    vectorizador: "TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=2, max_features=200000)"
+    clasificador: "LogisticRegression(solver='liblinear', class_weight='balanced')"
+    C: [0.1, 1, 10]                    # por validación interna
+    umbral: "maximiza F1₀.₅ en la validación interna y se congela"
+  marca:                               # prerreg. §6
+    sonda_lineal: "embeddings de 2048 dimensiones de ResNet-50 (torchvision IMAGENET1K_V2) + LogisticRegression multinomial, C = 1; 87 clases (86 marcas + «otra»)"
+    vlm: "SmolVLM-256M-Instruct, zero-shot, CPU fp32, decodificación voraz, max_new_tokens = 10"
+
+# ----------------------------------------------------------------------------- factores
+factores:                              # tesis §3.2 (identificación de variables)
+  A_protocolo_de_evaluacion: ["test de P0", "X1-test"]            # HG
+  B_modelo_de_marca: ["sonda lineal ResNet-50", "SmolVLM-256M-Instruct"]   # H1a
+  C_modalidad: ["texto visible (primaria)", "URL", "etiquetas HTML", "captura", "fusión tardía"]
+  D_particion_de_marca: ["P1 (marcas vistas)", "P5 (marcas retenidas)"]    # H1b
+  E_configuracion_de_la_cascada:       # PP1 y CR2; tesis §3.7: 2 × 4 × 2 × 2 = 32 (niveles según el diseño de la cascada)
+    fase_1_triaje: ["sin filtro", "n-gramas de caracteres 2-5 de la URL + LR"]
+    fase_2_clasificacion: ["TF-IDF + LR", "MiniLM + SVM", "sonda lineal ResNet-50", "fusión tardía"]
+    fase_3_vlm: ["ninguno", "SmolVLM-256M-Instruct en CPU"]
+    fase_4_llm: ["ninguno", "Qwen2.5-1.5B-Instruct GGUF Q4"]
+    configuraciones: 32
+
+# ----------------------------------------------------------------------------- métricas
+metricas:                              # prerreg. §6
+  primaria:
+    nombre: "F1_0.5"
+    formula: "2·Prec₀.₅·TPR / (Prec₀.₅ + TPR), con Prec₀.₅ = TPR / (TPR + FPR)"
+  secundarias_descriptivas: ["F1 observado", "MCC", "AUC-ROC"]
+  AP_pi:
+    formula: "Σₙ (Rₙ − Rₙ₋₁)·Pₙ, con los negativos reponderados por w = (1 − π)·n_pos / (π·n_neg)"
+    papel: "variable dependiente secundaria y descriptiva de la HG, sin contraste ni umbral"   # enm. §1
+  marca: "top-1 = (1/N)·Σ 1[ŷ = y]; F1 macro por marca y AUROC de «otra», descriptivos"
+  coste: "latencia de reloj por sitio (media y p95) en 500 sitios tras 20 de calentamiento; RSS pico por fase"
+
+# ----------------------------------------------------------------------------- hipótesis y decisión
+familia_confirmatoria:                 # enm. §2
+  miembros: [HG, H1a]
+  correccion: Holm
+  alfa: 0.05
+hipotesis:
+  HG:                                  # prerreg. §1 y §7.2; enm. §1
+    enunciado: "F1₀.₅(test de P0) > F1₀.₅(X1-test) con el mismo detector de texto"
+    tipo: confirmatoria
+    delta_min: 0.05                    # diferencia media de F1₀.₅
+    p_valor: "t remuestreado corregido de Nadeau y Bengio (2003), unilateral, pareado por corrida"
+    significancia: "P-crit pareada: límite inferior del IC 95 % de P(A>B) > 0.5 y límite superior > 0.75"
+  H1a:                                 # prerreg. §1 y §7.2 (registrada como hipótesis de marca); enm. §1
+    enunciado: "top-1(SmolVLM-256M-Instruct, zero-shot) > top-1(sonda lineal ResNet-50 entrenada en Putra) en las 12 marcas comunes de X2"
+    tipo: confirmatoria
+    delta_min: 0.05                    # diferencia de top-1
+    p_valor: "bootstrap pareado por imagen (proporción de réplicas con Δ ≤ 0)"
+    significancia: "límite inferior del IC 95 % de Δtop-1 > 0"
+    capturas_min_por_marca: 20         # prerreg. §4, «Ausencia de captura»
+  H1b:                                 # prerreg. §7.3; enm. §1
+    enunciado: "recall binario en marcas vistas (P1) > en marcas retenidas (P5)"
+    tipo: exploratoria                 # fuera de la familia y de Holm
+regla_de_confirmacion: "una hipótesis de la familia se confirma si supera Holm, la significancia y la magnitud mínima"   # prerreg. §7.2
+veredicto:                             # enm. §2 (sustituye al §7.5 del prerregistro v1)
+  depende_de: HG
+  si_se_confirma: "sobreestimación confirmada"
+  si_no_se_confirma: "sin sobreestimación"
+
+# ----------------------------------------------------------------------------- proposición de diseño
+PP1:                                   # prerreg. §7.3, «Cascada»; enm. §3 (nombre PP1)
+  donde: "test de P1 r = 0 y test de P2′"
+  no_inferioridad: "límite inferior del IC 95 % BCa de F1₀.₅(cascada) − F1₀.₅(mejor unimodal) > −0.01"
+  margen_no_inferioridad: -0.01
+  latencia_media_max_s: 3.2
+  latencia_p95_max_s: 20
+  fraccion_escalada_max: 0.20
+  rss_max_gib_por_fase: 2
+  fidelidad_wilson_min: 0.85           # en 100 explicaciones anotadas a ciegas de la configuración
+  kappa_min: 0.61                      # con un segundo anotador en 30 de ellas
+
+# ----------------------------------------------------------------------------- criterios
+criterios:
+  CR1:                                 # prerreg. §7.1
+    a: "las 30 columnas clasificadas (100 %) y 0 columnas prohibidas o infra en el bloque primario"
+    b: "0 pares train-test tras la purga en tres representaciones: coseno ≥ 0.95 en el texto del extractor propio, Hamming ≤ 6 en pHash y Jaccard ≥ 0.90 en 5-gramas de etiquetas; fracción purgada ≤ 0.10"
+    c: "recall del enmascarado de PII en 200 instancias: límite inferior de Wilson al 95 % ≥ 0.95"
+    d: "la fecha del commit de la etiqueta es anterior al primer acceso a las capturas de test, a X1 y a X2"
+    umbrales: {coseno: 0.95, hamming_phash: 6, jaccard: 0.90, purga_max: 0.10, instancias_pii: 200, wilson_pii_min: 0.95}
+    auc_bandera_de_cribado: 0.80       # prerreg. §5: solo marca columnas para revisarlas; no decide
+  CR2:                                 # prerreg. §7.3
+    rc_max: 0.10                       # razón de consistencia por matriz y decisor (enm. §3: RC)
+    mismo_primer_puesto: [SAW, TOPSIS]
+    estabilidad_min: 0.90              # el primer puesto se mantiene en ≥ 90 % de las perturbaciones
+    perturbacion_de_pesos: 0.10        # ±10 % de cada peso
+    rejilla_global: {paso: 0.05, vectores: 10626, papel: descriptiva}
+    seleccion: "en validación, nunca en test"
+  CR3:                                 # prerreg. §1, «Criterio de cumplimiento del procedimiento»; tesis §1.5.2
+    tipo: "cumplimiento del procedimiento; no es un contraste ni entra en la familia"
+    hitos: ["release del repositorio y preprint con DOI", "manuscrito enviado a una revista indexada"]
+
+# ----------------------------------------------------------------------------- selección MODM-MCDM
+seleccion_modm_mcdm:                   # tesis §3.10.2; umbrales en CR2
+  alternativas: "frente de Pareto de las 32 configuraciones"
+  criterios:
+    - {nombre: "F1₀.₅ en la validación por kit", sentido: max}
+    - {nombre: "robustez temporal", sentido: max}
+    - {nombre: "AP a una tasa base del 0,5 %", sentido: max}
+    - {nombre: "latencia p95", sentido: min}
+    - {nombre: "fidelidad de la fase 4", sentido: max}
+  pesos: "AHP con tres decisores (el autor y dos profesionales de seguridad), agregados por media geométrica"
+  ranking: [SAW, TOPSIS]
+  salidas: ["S1, la óptima", "S2, la robusta"]
+
+# ----------------------------------------------------------------------------- cómputo
+computo:                               # prerreg. §6, «Coste» y «Entorno de entrenamiento y precómputo»
+  inferencia_y_coste:
+    cpu: "Intel Core i5-8250U"
+    hilos_torch: 4
+    memory_max: "2G"
+  entrenamiento_y_precomputo:
+    plataforma: Kaggle
+    gpu: "NVIDIA Tesla T4 de 16 GB"
+    regla: "ninguna cifra medida en Kaggle entra en los criterios de coste; a Kaggle solo suben capturas y texto ya enmascarado, nunca el HTML"
