@@ -1,0 +1,54 @@
+# Datos crudos: no se redistribuyen (ver datos/putra/DATASHEET.md)
+datos/**/*.zip
+datos/**/*.parquet
+datos/**/phishing.csv
+datos/**/not-phishing.csv
+datos/**/brands.csv
+datos/**/phishing/
+datos/**/not-phishing/
+datos/crudos/
+data/
+
+# Capturas y HTML de los sitios (los HTML son kits de phishing)
+*.jpg
+*.jpeg
+*.html
+*.html.txt
+*.htm
+!docs/figuras/*.png
+
+# Checkpoints, modelos y cachés de rasgos
+checkpoints/
+runs/
+cache/
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+*.h5
+*.npy
+*.npz
+*.joblib
+*.pkl
+
+# Entornos y cachés de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

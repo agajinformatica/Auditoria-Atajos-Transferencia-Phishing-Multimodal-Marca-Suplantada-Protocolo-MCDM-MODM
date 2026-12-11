@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Si usa el protocolo, los scripts o los resultados del piloto, cite la tesis."
+type: software
+title: "Auditoría de atajos y transferencia en la detección multimodal de phishing web y en la identificación de la marca suplantada: código, scripts de datos y material suplementario"
+authors:
+  - family-names: "Alvarado Giron"
+    given-names: "Arnold Jonatan"
+    affiliation: "Universidad Nacional Mayor de San Marcos"
+repository-code: "https://github.com/agajinformatica/Auditoria-Atajos-Transferencia-Phishing-Multimodal-Marca-Suplantada-Protocolo-MCDM-MODM"
+license: MIT
+date-released: "2026-12-11"
+keywords:
+  - phishing web
+  - aprendizaje por atajos
+  - fuga de datos
+  - identificación de marca
+  - modelos de visión y lenguaje
+preferred-citation:
+  type: thesis
+  thesis-type: "Proyecto de tesis de maestría"
+  title: "Auditoría de atajos y transferencia en la detección multimodal de phishing web y en la identificación de la marca suplantada"
+  authors:
+    - family-names: "Alvarado Giron"
+      given-names: "Arnold Jonatan"
+  institution:
+    name: "Universidad Nacional Mayor de San Marcos"
+    city: "Lima"
+    country: "PE"
+  year: 2026

@@ -1,0 +1,6 @@
+# Versiones con las que se ejecutó el piloto PH01 (campo «procedencia» de cada ph01_*.json).
+# Python 3.14.6. Además hace falta la biblioteca del sistema libpsl (libpsl.so.5; se usó la 0.21.5).
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.9.0
+scipy==1.18.0
