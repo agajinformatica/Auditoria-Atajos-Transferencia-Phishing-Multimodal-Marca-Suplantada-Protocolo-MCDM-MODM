@@ -1,0 +1,61 @@
+{
+ "procedencia": {
+  "script": "ph01_pii.py",
+  "sha256_script": "182b814f910d2e17f60f5eed59fa593e069903fbc0441c1d3b68cd326950a5c9",
+  "sha256_ph01_comun": "efeecf3c906e9c331f9fe810cd7dcd2aaf14e4886340913c361473550b48be84",
+  "sha256_csv": {
+   "phishing.csv": "3869a4e0ad391a27e6489285becafca0310ef68d207469ef8b1e4ed462cd23dc",
+   "not-phishing.csv": "af07ef049a1dfcce7e76dfb891ece2a166366c4c3fd1a92ac3ab86a4100e195b",
+   "brands.csv": "038b324c03aff3c0003c44f88a8f41e16b549dd05bc31f79604b0266afffac61"
+  },
+  "python": "3.14.6",
+  "pandas": "3.0.3",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.0",
+  "scipy": "1.18.0",
+  "plataforma": "Linux-6.18.55-1-lts-x86_64-with-glibc2.44",
+  "psl_lista": "2024-03-06T19:56:40+00:00"
+ },
+ "correo_en_url": {
+  "en_claro": {
+   "phishing": 27,
+   "legitimos": 12
+  },
+  "en_base64": {
+   "phishing": 4,
+   "legitimos": 0
+  },
+  "total": {
+   "phishing": 31,
+   "legitimos": 12
+  }
+ },
+ "correo_en_texto": {
+  "sitios": {
+   "phishing": 77,
+   "legitimos": 902
+  },
+  "fraccion": {
+   "phishing": 0.0149,
+   "legitimos": 0.172
+  },
+  "solo_de_terceros": {
+   "phishing": 77,
+   "legitimos": 376
+  }
+ },
+ "whois": {
+  "con_correo": {
+   "phishing": 4184,
+   "legitimos": 4109
+  },
+  "registrante_nombre_u_organizacion_visible": {
+   "phishing": 1867,
+   "legitimos": 1942
+  },
+  "con_telefono": {
+   "phishing": 4035,
+   "legitimos": 3800
+  }
+ }
+}

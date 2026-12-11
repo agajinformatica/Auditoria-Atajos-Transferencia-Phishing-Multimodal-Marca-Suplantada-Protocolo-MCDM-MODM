@@ -1,0 +1,267 @@
+{
+ "procedencia": {
+  "script": "ph01_estructura.py",
+  "sha256_script": "53dc08059865e9c9c8a6fea8e4f4c86d7113564978ecc299c13dab2bdfb0179a",
+  "sha256_ph01_comun": "efeecf3c906e9c331f9fe810cd7dcd2aaf14e4886340913c361473550b48be84",
+  "sha256_csv": {
+   "phishing.csv": "3869a4e0ad391a27e6489285becafca0310ef68d207469ef8b1e4ed462cd23dc",
+   "not-phishing.csv": "af07ef049a1dfcce7e76dfb891ece2a166366c4c3fd1a92ac3ab86a4100e195b",
+   "brands.csv": "038b324c03aff3c0003c44f88a8f41e16b549dd05bc31f79604b0266afffac61"
+  },
+  "python": "3.14.6",
+  "pandas": "3.0.3",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.0",
+  "scipy": "1.18.0",
+  "plataforma": "Linux-6.18.55-1-lts-x86_64-with-glibc2.44",
+  "psl_lista": "2024-03-06T19:56:40+00:00"
+ },
+ "estructura": {
+  "filas": {
+   "phishing": 5151,
+   "legitimos": 5244,
+   "total": 10395
+  },
+  "columnas": {
+   "phishing": 30,
+   "legitimos": 29,
+   "solo_en_phishing": [
+    "brands"
+   ]
+  },
+  "_id_repetidos_entre_clases": 0,
+  "_id_repetidos_total": 0,
+  "folder_path_es_phishing/<_id>": 1.0,
+  "whois_registrar_nulo": 1.0
+ },
+ "huecos_ph_leg": {
+  "campos_TLS(security_valid_from)": [
+   1273,
+   857
+  ],
+  "security_protocol": [
+   1273,
+   857
+  ],
+  "security_issuer": [
+   1273,
+   860
+  ],
+  "fechas_whois(whois_registry_created_at)": [
+   674,
+   843
+  ],
+  "whois_domain_age": [
+   674,
+   843
+  ],
+  "remote_ip_isp_org": [
+   243,
+   13
+  ]
+ },
+ "scan_date": {
+  "phishing": {
+   "min": "2022-01-27",
+   "p5": "2023-01-18",
+   "mediana": "2023-03-22",
+   "max": "2023-04-17"
+  },
+  "legitimos": {
+   "min": "2018-12-08",
+   "p5": "2021-12-09",
+   "mediana": "2023-03-22",
+   "max": "2023-05-08"
+  },
+  "fraccion_antes_de_2023": {
+   "phishing": 0.0431,
+   "legitimos": 0.3501
+  }
+ },
+ "scan_date_por_mes_leg_ph": {
+  "2018-12": [
+   1,
+   0
+  ],
+  "2019-05": [
+   1,
+   0
+  ],
+  "2019-10": [
+   1,
+   0
+  ],
+  "2020-12": [
+   1,
+   0
+  ],
+  "2021-04": [
+   1,
+   0
+  ],
+  "2021-05": [
+   1,
+   0
+  ],
+  "2021-08": [
+   14,
+   0
+  ],
+  "2021-09": [
+   49,
+   0
+  ],
+  "2021-10": [
+   62,
+   0
+  ],
+  "2021-11": [
+   109,
+   0
+  ],
+  "2021-12": [
+   274,
+   0
+  ],
+  "2022-01": [
+   363,
+   1
+  ],
+  "2022-02": [
+   60,
+   0
+  ],
+  "2022-03": [
+   68,
+   0
+  ],
+  "2022-04": [
+   66,
+   1
+  ],
+  "2022-05": [
+   86,
+   0
+  ],
+  "2022-06": [
+   86,
+   5
+  ],
+  "2022-07": [
+   64,
+   4
+  ],
+  "2022-08": [
+   61,
+   14
+  ],
+  "2022-09": [
+   96,
+   48
+  ],
+  "2022-10": [
+   128,
+   45
+  ],
+  "2022-11": [
+   108,
+   28
+  ],
+  "2022-12": [
+   136,
+   76
+  ],
+  "2023-01": [
+   156,
+   566
+  ],
+  "2023-02": [
+   242,
+   343
+  ],
+  "2023-03": [
+   1175,
+   2576
+  ],
+  "2023-04": [
+   1506,
+   1444
+  ],
+  "2023-05": [
+   329,
+   0
+  ]
+ },
+ "scan_date_2021-08_a_2022-01_leg_ph": [
+  871,
+  1
+ ],
+ "semanas_ISO_2023-W17_a_W19_leg_ph": [
+  856,
+  0
+ ],
+ "dias": {
+  "dias_con_datos": 580,
+  "dias_con_las_dos_clases": 179,
+  "sitios_en_esos_dias": 7528
+ },
+ "instante_id": {
+  "phishing": {
+   "min": "2023-03-04",
+   "max": "2023-04-18"
+  },
+  "legitimos": {
+   "min": "2023-04-06",
+   "max": "2023-05-08"
+  },
+  "por_mes_leg_ph": {
+   "2023-03": [
+    0,
+    2763
+   ],
+   "2023-04": [
+    3436,
+    2388
+   ],
+   "2023-05": [
+    1808,
+    0
+   ]
+  },
+  "mismo_dia_que_scan_date": 1436,
+  "desfase_mediano_dias_id_menos_scan": {
+   "phishing": 1.0,
+   "legitimos": 33.0
+  }
+ },
+ "idiomas": {
+  "fraccion_en": {
+   "phishing": 0.663,
+   "legitimos": 0.6478
+  },
+  "top5_no_en": {
+   "phishing": {
+    "es": 282,
+    "de": 278,
+    "fr": 268,
+    "ja": 236,
+    "it": 128
+   },
+   "legitimos": {
+    "de": 405,
+    "es": 233,
+    "pt": 176,
+    "fr": 167,
+    "ru": 148
+   }
+  },
+  "n_idiomas": {
+   "phishing": 29,
+   "legitimos": 41
+  },
+  "n_idiomas_contando_nulo_como_valor": {
+   "phishing": 29,
+   "legitimos": 42
+  }
+ }
+}

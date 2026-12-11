@@ -1,0 +1,210 @@
+{
+ "procedencia": {
+  "script": "ph01_kits.py",
+  "sha256_script": "aacbecf3aad3a4a4e99b051339585e9b3ff0b96837127eaea1ac54b15010b74d",
+  "sha256_ph01_comun": "efeecf3c906e9c331f9fe810cd7dcd2aaf14e4886340913c361473550b48be84",
+  "sha256_csv": {
+   "phishing.csv": "3869a4e0ad391a27e6489285becafca0310ef68d207469ef8b1e4ed462cd23dc",
+   "not-phishing.csv": "af07ef049a1dfcce7e76dfb891ece2a166366c4c3fd1a92ac3ab86a4100e195b",
+   "brands.csv": "038b324c03aff3c0003c44f88a8f41e16b549dd05bc31f79604b0266afffac61"
+  },
+  "python": "3.14.6",
+  "pandas": "3.0.3",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.0",
+  "scipy": "1.18.0",
+  "plataforma": "Linux-6.18.55-1-lts-x86_64-with-glibc2.44",
+  "psl_lista": "2024-03-06T19:56:40+00:00"
+ },
+ "hosts": {
+  "phishing": 5082,
+  "legitimos": 5069,
+  "en_ambas_clases": 2,
+  "sitios_en_compartidos": 4,
+  "hosts_ip": {
+   "phishing": 47,
+   "legitimos": 25
+  },
+  "domain_igual_host_de_url": 0.9998075998075998
+ },
+ "etld1_privada": {
+  "phishing": 3891,
+  "legitimos": 4658,
+  "en_ambas_clases": 12,
+  "sitios_en_compartidos": 369,
+  "grupos_con_2_o_mas_sitios": 465,
+  "sitios_en_esos_grupos": 2323,
+  "mas_poblados": {
+   "weeblysite.com": 205,
+   "000webhostapp.com": 160,
+   "weebly.com": 139,
+   "windows.net": 66
+  }
+ },
+ "etld1_solo_icann": {
+  "phishing": 2801,
+  "legitimos": 4592,
+  "en_ambas_clases": 27,
+  "sitios_en_compartidos": 921
+ },
+ "hosting_gratuito_sitios_ph_leg": {
+  "ipfs": [
+   276,
+   0
+  ],
+  "weebly": [
+   224,
+   120
+  ],
+  "000webhostapp": [
+   159,
+   1
+  ],
+  "workers.dev": [
+   138,
+   0
+  ],
+  "glitch.me": [
+   96,
+   0
+  ],
+  "web.app": [
+   87,
+   1
+  ],
+  "repl.co": [
+   67,
+   1
+  ],
+  "square.site": [
+   55,
+   0
+  ],
+  "r2.dev": [
+   44,
+   0
+  ]
+ },
+ "url": {
+  "url_repetidas_dentro_de_phishing": 1,
+  "url_repetidas_dentro_de_legitimos": 3,
+  "url_en_ambas_clases": 0,
+  "url_raiz": {
+   "phishing": 2357,
+   "legitimos": 2847
+  }
+ },
+ "texto_exacto": {
+  "phishing": {
+   "sitios": 5151,
+   "textos_distintos": 1868,
+   "sitios_que_comparten_texto": 3912
+  },
+  "legitimos": {
+   "sitios": 5244,
+   "textos_distintos": 5148,
+   "sitios_que_comparten_texto": 139
+  },
+  "sitios_con_texto_de_otro_etld1": {
+   "total": 3539,
+   "phishing": 3455,
+   "legitimos": 84
+  },
+  "grupo_de_texto_mas_grande_phishing": 198,
+  "sitios_que_comparten_texto_entre_clases": 16,
+  "con_normalizacion_prerregistro_3_1": {
+   "textos_distintos_phishing": 1980,
+   "textos_distintos_legitimos": 5151
+  }
+ },
+ "casi_duplicados": {
+  "representacion": "TfidfVectorizer(sublinear_tf=True, min_df=2), features.text crudo",
+  "tabla": {
+   ">=0.90": {
+    "phishing_con_vecino_de_otro_etld1": 4098,
+    "legitimos_con_vecino_de_otro_etld1": 214,
+    "phishing_con_vecino_de_la_otra_clase": 51,
+    "legitimos_con_vecino_de_la_otra_clase": 11
+   },
+   ">=0.95": {
+    "phishing_con_vecino_de_otro_etld1": 3927,
+    "legitimos_con_vecino_de_otro_etld1": 177,
+    "phishing_con_vecino_de_la_otra_clase": 16,
+    "legitimos_con_vecino_de_la_otra_clase": 7
+   },
+   ">=0.99": {
+    "phishing_con_vecino_de_otro_etld1": 3587,
+    "legitimos_con_vecino_de_otro_etld1": 137,
+    "phishing_con_vecino_de_la_otra_clase": 11,
+    "legitimos_con_vecino_de_la_otra_clase": 5
+   }
+  }
+ },
+ "grupos_kit": {
+  "regla": "mismo eTLD+1 (privada) o coseno >= 0,95; componentes conexos; sin ruptura",
+  "grupos": 5528,
+  "grupos_con_phishing": 1000,
+  "grupos_con_legitimos": 4543,
+  "mayor_sitios": 1741,
+  "mayor_etld1": 1037,
+  "mayor_fraccion_phishing": 0.9977,
+  "grupos_mixtos": 15,
+  "sitios_en_grupos_mixtos": 2003,
+  "grupos_de_mas_de_520_sitios": 1,
+  "mayor_marcas_top3": {
+   "microsoft": 713,
+   "genericemail": 193,
+   "paypal": 184
+  }
+ },
+ "sensibilidad_componente_mayor": {
+  "crudo|min_df=1|sublinear=True|ngram=(1, 1)": {
+   "grupos": 5647,
+   "mayor_sitios": 1726,
+   "mayor_etld1": 1027,
+   "grupos_de_mas_de_520_sitios": 1
+  },
+  "crudo|min_df=2|sublinear=True|ngram=(1, 1)": {
+   "grupos": 5528,
+   "mayor_sitios": 1741,
+   "mayor_etld1": 1037,
+   "grupos_de_mas_de_520_sitios": 1
+  },
+  "crudo|min_df=1|sublinear=False|ngram=(1, 1)": {
+   "grupos": 5585,
+   "mayor_sitios": 1761,
+   "mayor_etld1": 1061,
+   "grupos_de_mas_de_520_sitios": 1
+  },
+  "crudo|min_df=2|sublinear=True|ngram=(1, 2)": {
+   "grupos": 5653,
+   "mayor_sitios": 1574,
+   "mayor_etld1": 888,
+   "grupos_de_mas_de_520_sitios": 1
+  },
+  "norm_0211|min_df=1|sublinear=True|ngram=(1, 1)": {
+   "grupos": 5622,
+   "mayor_sitios": 1741,
+   "mayor_etld1": 1042,
+   "grupos_de_mas_de_520_sitios": 1
+  },
+  "norm_0211|min_df=2|sublinear=True|ngram=(1, 1)": {
+   "grupos": 5492,
+   "mayor_sitios": 1756,
+   "mayor_etld1": 1052,
+   "grupos_de_mas_de_520_sitios": 1
+  },
+  "norm_0211|min_df=2|sublinear=True|ngram=(1, 2)": {
+   "grupos": 5586,
+   "mayor_sitios": 1618,
+   "mayor_etld1": 931,
+   "grupos_de_mas_de_520_sitios": 1
+  },
+  "norm_prerregistro_3_1|min_df=1|sublinear=True|ngram=(1, 1)": {
+   "grupos": 5641,
+   "mayor_sitios": 1736,
+   "mayor_etld1": 1032,
+   "grupos_de_mas_de_520_sitios": 1
+  }
+ }
+}

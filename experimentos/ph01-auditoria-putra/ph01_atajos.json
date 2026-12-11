@@ -1,0 +1,196 @@
+{
+ "procedencia": {
+  "script": "ph01_atajos.py",
+  "sha256_script": "ca56be7ff7ba96af819ce167bfeb240e945583c88ecf88f60560b9fc6ea8bcb6",
+  "sha256_ph01_comun": "efeecf3c906e9c331f9fe810cd7dcd2aaf14e4886340913c361473550b48be84",
+  "sha256_csv": {
+   "phishing.csv": "3869a4e0ad391a27e6489285becafca0310ef68d207469ef8b1e4ed462cd23dc",
+   "not-phishing.csv": "af07ef049a1dfcce7e76dfb891ece2a166366c4c3fd1a92ac3ab86a4100e195b",
+   "brands.csv": "038b324c03aff3c0003c44f88a8f41e16b549dd05bc31f79604b0266afffac61"
+  },
+  "python": "3.14.6",
+  "pandas": "3.0.3",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.0",
+  "scipy": "1.18.0",
+  "plataforma": "Linux-6.18.55-1-lts-x86_64-with-glibc2.44",
+  "psl_lista": "2024-03-06T19:56:40+00:00"
+ },
+ "auc_por_columna": {
+  "features.text": {
+   "estratificada": 0.997,
+   "por_etld1": 0.995,
+   "por_kit": 0.985
+  },
+  "features.css": {
+   "estratificada": 0.996,
+   "por_etld1": 0.992,
+   "por_kit": 0.975
+  },
+  "_id (instante del ObjectId)": {
+   "estratificada": 0.993,
+   "por_etld1": 0.993,
+   "por_kit": 0.993
+  },
+  "whois_raw_text": {
+   "estratificada": 0.987,
+   "por_etld1": 0.978,
+   "por_kit": 0.974
+  },
+  "features.html": {
+   "estratificada": 0.979,
+   "por_etld1": 0.972,
+   "por_kit": 0.934
+  },
+  "url (n-gramas de caracteres)": {
+   "estratificada": 0.953,
+   "por_etld1": 0.926,
+   "por_kit": 0.883
+  },
+  "domain (n-gramas de caracteres)": {
+   "estratificada": 0.904,
+   "por_etld1": 0.862,
+   "por_kit": 0.828
+  },
+  "scan_date": {
+   "estratificada": 0.902,
+   "por_etld1": 0.899,
+   "por_kit": 0.901
+  },
+  "whois_registry_created_at": {
+   "estratificada": 0.863,
+   "por_etld1": 0.811,
+   "por_kit": 0.81
+  },
+  "longitud del texto": {
+   "estratificada": 0.856,
+   "por_etld1": 0.841,
+   "por_kit": 0.777
+  },
+  "número de etiquetas HTML": {
+   "estratificada": 0.851,
+   "por_etld1": 0.838,
+   "por_kit": 0.791
+  },
+  "whois_domain_age": {
+   "estratificada": 0.841,
+   "por_etld1": 0.813,
+   "por_kit": 0.803
+  },
+  "security_valid_from": {
+   "estratificada": 0.803,
+   "por_etld1": 0.773,
+   "por_kit": 0.778
+  },
+  "security_valid_to": {
+   "estratificada": 0.79,
+   "por_etld1": 0.747,
+   "por_kit": 0.759
+  },
+  "remote_ip_isp_org": {
+   "estratificada": 0.79,
+   "por_etld1": 0.73,
+   "por_kit": 0.69
+  },
+  "remote_ip_asn": {
+   "estratificada": 0.785,
+   "por_etld1": 0.718,
+   "por_kit": 0.683
+  },
+  "remote_ip_isp": {
+   "estratificada": 0.785,
+   "por_etld1": 0.734,
+   "por_kit": 0.693
+  },
+  "remote_ip_domain": {
+   "estratificada": 0.78,
+   "por_etld1": 0.717,
+   "por_kit": 0.68
+  },
+  "whois_registry_updated_at": {
+   "estratificada": 0.77,
+   "por_etld1": 0.708,
+   "por_kit": 0.676
+  },
+  "whois_registry_expired_at": {
+   "estratificada": 0.767,
+   "por_etld1": 0.669,
+   "por_kit": 0.68
+  },
+  "whois_registrar_url": {
+   "estratificada": 0.755,
+   "por_etld1": 0.692,
+   "por_kit": 0.661
+  },
+  "assets_downloaded": {
+   "estratificada": 0.74,
+   "por_etld1": 0.699,
+   "por_kit": 0.648
+  },
+  "security_issuer": {
+   "estratificada": 0.715,
+   "por_etld1": 0.678,
+   "por_kit": 0.681
+  },
+  "remote_ip_address": {
+   "estratificada": 0.714,
+   "por_etld1": 0.664,
+   "por_kit": 0.629
+  },
+  "tld": {
+   "estratificada": 0.691,
+   "por_etld1": 0.689,
+   "por_kit": 0.67
+  },
+  "remote_ip_country": {
+   "estratificada": 0.608,
+   "por_etld1": 0.608,
+   "por_kit": 0.593
+  },
+  "solo_huecos (29 indicadores null/vacío)": {
+   "estratificada": 0.606,
+   "por_etld1": 0.604,
+   "por_kit": 0.601
+  },
+  "language": {
+   "estratificada": 0.598,
+   "por_etld1": 0.585,
+   "por_kit": 0.53
+  },
+  "security_protocol": {
+   "estratificada": 0.557,
+   "por_etld1": 0.557,
+   "por_kit": 0.561
+  },
+  "url_es_raiz": {
+   "estratificada": 0.543,
+   "por_etld1": 0.543,
+   "por_kit": 0.534
+  },
+  "security_state": {
+   "estratificada": 0.542,
+   "por_etld1": 0.542,
+   "por_kit": 0.541
+  },
+  "esquema_url": {
+   "estratificada": 0.534,
+   "por_etld1": 0.534,
+   "por_kit": 0.534
+  },
+  "protocol": {
+   "estratificada": 0.528,
+   "por_etld1": 0.528,
+   "por_kit": 0.523
+  }
+ },
+ "auc_monotona": {
+  "_id: phishing insertado antes (puntuación = -instante)": 0.9764,
+  "scan_date: puntuación = -scan_date": 0.4707
+ },
+ "extra_auc_intra_dia_id": {
+  "dias": 179,
+  "sitios": 7528,
+  "auc_ponderada": 0.9919,
+  "nota": "nuevo (03/11/2026), no es cifra del 02/11"
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "procedencia": {
+  "script": "ph01_marcas.py",
+  "sha256_script": "f9098dca6303e58da4e351c2b33ab9ff53c053db3e3e423d5c9d92b187f6ed9e",
+  "sha256_ph01_comun": "efeecf3c906e9c331f9fe810cd7dcd2aaf14e4886340913c361473550b48be84",
+  "sha256_csv": {
+   "phishing.csv": "3869a4e0ad391a27e6489285becafca0310ef68d207469ef8b1e4ed462cd23dc",
+   "not-phishing.csv": "af07ef049a1dfcce7e76dfb891ece2a166366c4c3fd1a92ac3ab86a4100e195b",
+   "brands.csv": "038b324c03aff3c0003c44f88a8f41e16b549dd05bc31f79604b0266afffac61"
+  },
+  "python": "3.14.6",
+  "pandas": "3.0.3",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.0",
+  "scipy": "1.18.0",
+  "plataforma": "Linux-6.18.55-1-lts-x86_64-with-glibc2.44",
+  "psl_lista": "2024-03-06T19:56:40+00:00"
+ },
+ "cobertura": {
+  "brands_existe_solo_en_phishing": true,
+  "identificadores_en_phishing": 86,
+  "filas_brands_csv": 86,
+  "en_phishing_sin_fila_en_brands_csv": {
+   "sharepoint": 2
+  },
+  "en_brands_csv_sin_sitios": [
+   "alibaba"
+  ],
+  "asignaciones_de_marca": 5186,
+  "sitios_por_numero_de_marcas": {
+   "1": 5118,
+   "2": 31,
+   "3": 2
+  }
+ },
+ "umbrales_sitios_por_marca": {
+  ">=5": {
+   "marcas": 82,
+   "marcas_con_k_sitios_de_una_sola_marca": 80
+  },
+  ">=10": {
+   "marcas": 72,
+   "marcas_con_k_sitios_de_una_sola_marca": 71
+  },
+  ">=20": {
+   "marcas": 58,
+   "marcas_con_k_sitios_de_una_sola_marca": 57
+  },
+  ">=50": {
+   "marcas": 23,
+   "marcas_con_k_sitios_de_una_sola_marca": 22
+  },
+  ">=100": {
+   "marcas": 10,
+   "marcas_con_k_sitios_de_una_sola_marca": 10
+  }
+ },
+ "distribucion": {
+  "top10": {
+   "microsoft": 1109,
+   "facebook": 406,
+   "genericemail": 259,
+   "paypal": 241,
+   "att": 226,
+   "dhl": 147,
+   "usps": 142,
+   "amazon": 140,
+   "steam": 131,
+   "metamask": 131
+  },
+  "cuota_primera": 0.2138,
+  "cuota_top5": 0.4321,
+  "cuota_top10": 0.5654,
+  "genericas": {
+   "genericemail": 259,
+   "genericcrypto": 72,
+   "generic": 5
+  }
+ },
+ "phish_iris_12_comunes": {
+  "con_sitios_en_putra": [
+   "adobe",
+   "amazon",
+   "apple",
+   "bankofamerica",
+   "chase",
+   "dhl",
+   "facebook",
+   "linkedin",
+   "microsoft",
+   "paypal",
+   "wellsfargo",
+   "yahoo"
+  ],
+  "etiquetas_cubiertas": 2292,
+  "fraccion_de_etiquetas": 0.442,
+  "dropbox_en_putra": false
+ },
+ "legitimos_que_son_sitio_oficial_de_una_marca": 188,
+ "palabras_clave": {
+  "literal_en_texto": 0.7323,
+  "literal_en_url": 0.1842,
+  "literal_en_texto_o_url": 0.7447,
+  "limite_de_palabra_correcta_entre_coincidencias": 0.7084,
+  "limite_de_palabra_unica_y_correcta": 0.61,
+  "limite_de_palabra_sin_coincidencias": 0.251,
+  "literal_en_texto_por_marca": {
+   "genericemail": 0.0,
+   "genericcrypto": 0.0,
+   "microsoft": 0.5949
+  }
+ },
+ "clasificador_de_marca": {
+  "marcas": 57,
+  "sitios": 4847,
+  "aleatoria_30": {
+   "n_train": 3392,
+   "n_test": 1455,
+   "exactitud": 0.9828,
+   "f1_macro": 0.9795
+  },
+  "por_etld1": {
+   "n_train": 3477,
+   "n_test": 1370,
+   "exactitud": 0.9847,
+   "f1_macro": 0.9757
+  },
+  "por_kit": {
+   "n_train": 4045,
+   "n_test": 778,
+   "exactitud": 0.9409,
+   "f1_macro": 0.9109
+  }
+ }
+}
